@@ -1,0 +1,15 @@
+pandas
+numpy
+scikit-learn
+matplotlib
+seaborn
+joblib
+torch==2.14.0
+transformers==4.57.1
+datasets
+fsspec<=2026.6.0
+accelerate
+lime
+sentencepiece
+fastapi
+uvicorn[standard]

@@ -1,0 +1,110 @@
+# Fake News Detection with ISOT
+
+**Task:** binary text classification (FAKE = 0, REAL = 1) using the ISOT Fake News dataset.
+
+This repository contains the core fake-news classification comparison and bonus implementations for dynamic INT8 quantization, a FastAPI prediction service, and a live browser interface.
+
+## Dataset
+
+The dataset was supplied from the [ISOT Fake News Dataset on Kaggle](https://www.kaggle.com/datasets/csmalarkodi/isot-fake-news-dataset); the [ISOT Research Lab page](https://onlineacademiccommunity.uvic.ca/isot/2022/11/27/fake-news-detection-datasets/) also describes the dataset and provides a download. The supplied Kaggle archive is included at `data/archive.zip`. It contains `Fake.csv` (23,481 rows) and `True.csv` (21,417 rows), with `title`, `text`, `subject`, and `date` fields. Both raw files have zero rows with both title and text empty. Do not commit the raw archive or extracted CSVs to GitHub. Upload the included archive to `MyDrive/FakeNewsProject/` in Google Drive before running the shared notebook. The notebook reads the archive, documents class counts and missing values, combines title and text, removes empty and exact duplicate examples, and saves the shared split CSV files to Drive.
+
+## Google Colab run order
+
+For exact, output-preserving instructions to apply these source fixes to the existing Drive notebooks, see [DRIVE_UPDATE_GUIDE.md](DRIVE_UPDATE_GUIDE.md).
+
+1. Extract this project ZIP on your computer. Upload `data/archive.zip` to `MyDrive/FakeNewsProject/` in Google Drive (create the folder if needed).
+2. Open `notebooks/00_data_and_baseline.ipynb` in Google Colab and run all cells. This creates the stratified 70/15/15 split and evaluates the baseline.
+3. Run each of the six model notebooks in `notebooks/`, one at a time, with a Colab GPU enabled when available. They read the same split from Drive and save metrics under `MyDrive/FakeNewsProject/results/` and model checkpoints under `MyDrive/FakeNewsProject/models/`.
+4. Run every cell from top to bottom and save each notebook after execution so outputs are visible. Training each transformer can take substantial time; keep Drive and Colab connected.
+5. The final DeBERTa run used `DebertaV2Tokenizer` with the saved `spm.model` and `fp16=False`. For a fresh training run, use that tokenizer and keep the same shared splits. The completed saved model does not need retraining.
+6. Run `notebooks/08_recheck_test_metrics.ipynb` to re-evaluate the held-out split using each model's correct tokenizer and FAKE (`label=0`) as positive; this does not retrain.
+7. Run `notebooks/07_final_model_comparison.ipynb` to rebuild the final comparison CSV and charts from the corrected JSON files.
+8. For the quantization bonus, run `notebooks/09_electra_dynamic_quantization.ipynb`. It compares the saved ELECTRA model with a dynamic INT8 version on the same held-out test split and saves a separate bonus report under `results/`.
+
+The source notebooks in this repository are code templates and do not include the user's Colab execution outputs. Keep the already-run Drive notebooks as the output-record copies; make the metric correction in those copies or run notebook 08 from this repository in Colab.
+
+## Compared models
+
+The shared comparison used the same stratified 70/15/15 train/validation/test split. `FAKE` (`label=0`) is the positive class for precision, recall, and F1. Test metrics and efficiency values below are rounded to four decimal places where appropriate.
+
+| Model | Hugging Face checkpoint | Test accuracy | Precision (FAKE) | Recall (FAKE) | F1 (FAKE) | Best validation F1 | Training time (s) | Inference (ms/example) | Saved size (MB) |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| TF-IDF + Logistic Regression (baseline) | scikit-learn | 0.9916 | 0.9936 | 0.9881 | 0.9909 | — | — | 0.5442 | 4.97 |
+| DistilBERT | `distilbert-base-uncased` | 0.9993 | 0.9985 | 1.0000 | 0.9993 | 0.9993 | 473.0 | 2.14 | 268.55 |
+| BERT base | `bert-base-uncased` | 0.9993 | 0.9985 | 1.0000 | 0.9993 | 0.9994 | 880.1 | 3.76 | 438.68 |
+| RoBERTa base | `roberta-base` | 0.9997 | 0.9993 | 1.0000 | 0.9996 | 1.0000 | 954.0 | 3.94 | 502.18 |
+| ALBERT | `albert-base-v2` | 0.9990 | 0.9978 | 1.0000 | 0.9989 | 0.9996 | 1098.5 | 6.34 | 49.03 |
+| ELECTRA small | `google/electra-small-discriminator` | 0.9997 | 0.9996 | 0.9996 | 0.9996 | 0.9996 | 381.0 | 2.36 | 54.94 |
+| DeBERTa v3 small | `microsoft/deberta-v3-small` | 0.5611 | 0.5128 | 0.8336 | 0.6350 | 0.6480 | 1996.6 | 9.20 | 570.07 |
+
+### Comparison summary
+
+RoBERTa and ELECTRA achieved the highest test accuracy (0.9997); their FAKE-class F1-scores were 0.9996. ELECTRA had the strongest practical balance among the transformer models in this run: it trained in 381.0 seconds, required 2.36 ms per example for inference, and occupied 54.94 MB. RoBERTa reached the same accuracy but took 954.0 seconds to train and occupied 502.18 MB. ALBERT was the smallest model at 49.03 MB, although it had the slowest transformer inference time (6.34 ms per example) and training time (1098.5 seconds). The TF-IDF baseline was also strong, with 0.9916 accuracy and 0.9909 F1. DeBERTa was a clear underperformer in this experiment (0.5611 accuracy and 0.6350 FAKE-class F1); these measured results are reported without tuning the model after observing the test set.
+
+The collected comparison is retained in `results/final_model_comparison.csv`. The performance and efficiency charts are in `results/figures/`. They can be regenerated with `python docs/generate_comparison_charts.py`.
+
+![Model test performance](results/figures/test_performance.svg)
+
+![Model efficiency trade-offs](results/figures/efficiency_tradeoffs.svg)
+
+## Bonus: Dynamic INT8 quantization
+
+Dynamic INT8 quantization was applied to ELECTRA small and evaluated on the same held-out test split on CPU. Accuracy was 0.9997 for the original model and 0.9998 for INT8. FAKE precision was 0.9996 for both; FAKE recall was 0.9996 for the original and 1.0000 for INT8; FAKE F1 was 0.9996 and 0.9998, respectively. Median CPU inference time decreased from 12.1969 to 10.1317 ms per example. The serialized `state_dict` size decreased from 54.2793 MB to 25.7310 MB; this is the weight state dictionary size, not a complete standalone model package. The [quantization metrics JSON](results/electra_dynamic_int8_metrics.json) is included here. The quantized state dictionary is kept in the shared Drive results folder and excluded from GitHub by `.gitignore`.
+
+## Explainability example: LIME
+
+For this held-out test example, the true label was REAL, but DistilBERT predicted FAKE. LIME explains the model's local prediction: words such as “wading,” “avoid,” “first,” and “mobilization” pushed the prediction toward FAKE, while “endure,” “operatives,” and “isolate” pushed it away. This is a local explanation of the model's behavior, not evidence that the article is factually false. The example is a false positive under the project's convention that FAKE (`label=0`) is the positive class.
+
+![LIME local explanation for a DistilBERT test example](results/figures/lime_distilbert_example.png)
+
+## Fair comparison and evaluation
+
+- Seed: 42.
+- Shared stratified split: 70% train, 15% validation, 15% test.
+- Transformer training: maximum sequence length 256, learning rate 2e-5, batch sizes 8/16, two epochs, weight decay 0.01.
+- Validation F1 selects the best epoch. The test split is reserved for final evaluation.
+- Baseline regularization is selected on validation F1; final baseline is refit on train + validation before test evaluation.
+- Model notebooks report accuracy, precision, recall, F1, confusion matrix, training time, inference time, and saved model size.
+- For binary precision, recall, and F1, `FAKE` (`label=0`) is treated as the positive class; per-class results are also shown in the classification report.
+- LIME explanations and misclassified examples are generated from the held-out test set for interpretation only.
+
+## Bonus: API and live front end
+
+`api/app.py` provides `GET /health`, `GET /models`, and `POST /predict`. `api/static/index.html` is a small browser app that sends a prediction after typing pauses, and displays FAKE/REAL probabilities. All six model choices were exercised locally; the default model is ELECTRA small. Follow [api/README.md](api/README.md) to download the saved model folders from Drive, install requirements, and run the service locally. The API requires the fine-tuned model files; they are not bundled into this repository. Its prediction is a classifier output, not a fact check.
+
+## Repository layout
+
+```text
+Fake_News_Detection_ISOT/
+  data/                 Supplied archive (upload it to Drive; do not commit it)
+  api/                  FastAPI backend and live browser interface
+  DRIVE_UPDATE_GUIDE.md Instructions for updating existing Drive notebooks safely
+  docs/                 Documentation and chart-generation script
+  models/               Fine-tuned checkpoints (generated in Colab)
+  notebooks/            Baseline, six model, comparison, metrics-recheck, and quantization notebooks
+  requirements.txt      Python dependencies
+  results/              Comparison CSV and charts
+    figures/            Test performance and efficiency charts (SVG)
+  README.md
+```
+
+## Saved model checkpoints
+
+The fine-tuned model checkpoints are available in the project's shared Google Drive `models` folder: [Download the saved models](https://drive.google.com/drive/folders/1Cr_72scwjlNWisD6Foiemf2j2N8_6KYO?usp=sharing).
+
+## Team roles
+
+Each member took responsibility for one transformer model, including training, analysis, understanding the outputs, and reviewing the model's strengths and limitations. Abdulaziz also prepared the shared project setup.
+
+| Team member | Model responsibility |
+|---|---|
+| عبدالعزيز أشرف محمد أحمد | DistilBERT (`distilbert-base-uncased`); shared project setup |
+| عبدالله محمد عبدالله حماده | BERT (`bert-base-uncased`) |
+| عبدالرحمن محمد احمد رضوان | RoBERTa (`roberta-base`) |
+| عمر محمد عاشور محمد | ALBERT (`albert-base-v2`) |
+| عمرو خالد زكي احمد | ELECTRA (`google/electra-small-discriminator`) |
+| عمرو احمد على احمد | DeBERTa (`microsoft/deberta-v3-small`) |
+
+## Bonus status and limits
+
+The repository includes the quantization notebook and API/front-end source. These bonuses are demonstrated only after running the quantization notebook and launching the API with the saved checkpoints. The API and interface are local demonstration tools; deploying them publicly is outside this setup. LoRA is not implemented because the dynamic quantization bonus covers the optional compression category.

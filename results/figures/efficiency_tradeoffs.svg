@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="540" viewBox="0 0 1440 540">
+<rect width="100%" height="100%" fill="white"/>
+<style>text{font-family:Arial,sans-serif;fill:#202124}.title{font-size:22px;font-weight:bold}.label{font-size:13px}.small{font-size:11px}.grid{stroke:#d8dce2;stroke-width:1}.bar1{fill:#386cb0}.bar2{fill:#ef8a32}</style>
+<text x="720.0" y="32" text-anchor="middle" class="title">Training, inference, and model-size trade-offs</text>
+<text x="235.0" y="68" text-anchor="middle" class="label">Training time (s)</text>
+<text x="187" y="100" text-anchor="end" class="small">distilbert-base-uncased</text>
+<rect x="195" y="84" width="52.1" height="20" class="bar1"/>
+<text x="252.1" y="99" class="small">473</text>
+<text x="187" y="158" text-anchor="end" class="small">bert-base-uncased</text>
+<rect x="195" y="142" width="97.0" height="20" class="bar1"/>
+<text x="297.0" y="157" class="small">880.1</text>
+<text x="187" y="216" text-anchor="end" class="small">roberta-base</text>
+<rect x="195" y="200" width="105.1" height="20" class="bar1"/>
+<text x="305.1" y="215" class="small">954</text>
+<text x="187" y="274" text-anchor="end" class="small">albert-base-v2</text>
+<rect x="195" y="258" width="121.0" height="20" class="bar1"/>
+<text x="321.0" y="273" class="small">1098.5</text>
+<text x="187" y="332" text-anchor="end" class="small">google/electra-small-discriminator</text>
+<rect x="195" y="316" width="42.0" height="20" class="bar1"/>
+<text x="242.0" y="331" class="small">381</text>
+<text x="187" y="390" text-anchor="end" class="small">microsoft/deberta-v3-small</text>
+<rect x="195" y="374" width="220.0" height="20" class="bar1"/>
+<text x="420.0" y="389" class="small">1996.6</text>
+<text x="710.0" y="68" text-anchor="middle" class="label">Inference (ms/example)</text>
+<text x="662" y="100" text-anchor="end" class="small">TF-IDF + LR</text>
+<rect x="670" y="84" width="13.0" height="20" class="bar1"/>
+<text x="688.0" y="99" class="small">0.5442</text>
+<text x="662" y="158" text-anchor="end" class="small">distilbert-base-uncased</text>
+<rect x="670" y="142" width="51.2" height="20" class="bar1"/>
+<text x="726.2" y="157" class="small">2.14</text>
+<text x="662" y="216" text-anchor="end" class="small">bert-base-uncased</text>
+<rect x="670" y="200" width="89.9" height="20" class="bar1"/>
+<text x="764.9" y="215" class="small">3.76</text>
+<text x="662" y="274" text-anchor="end" class="small">roberta-base</text>
+<rect x="670" y="258" width="94.2" height="20" class="bar1"/>
+<text x="769.2" y="273" class="small">3.94</text>
+<text x="662" y="332" text-anchor="end" class="small">albert-base-v2</text>
+<rect x="670" y="316" width="151.6" height="20" class="bar1"/>
+<text x="826.6" y="331" class="small">6.34</text>
+<text x="662" y="390" text-anchor="end" class="small">google/electra-small-discriminator</text>
+<rect x="670" y="374" width="56.4" height="20" class="bar1"/>
+<text x="731.4" y="389" class="small">2.36</text>
+<text x="662" y="448" text-anchor="end" class="small">microsoft/deberta-v3-small</text>
+<rect x="670" y="432" width="220.0" height="20" class="bar1"/>
+<text x="895.0" y="447" class="small">9.2</text>
+<text x="1185.0" y="68" text-anchor="middle" class="label">Saved model size (MB)</text>
+<text x="1137" y="100" text-anchor="end" class="small">TF-IDF + LR</text>
+<rect x="1145" y="84" width="1.9" height="20" class="bar1"/>
+<text x="1151.9" y="99" class="small">4.97</text>
+<text x="1137" y="158" text-anchor="end" class="small">distilbert-base-uncased</text>
+<rect x="1145" y="142" width="103.6" height="20" class="bar1"/>
+<text x="1253.6" y="157" class="small">268.55</text>
+<text x="1137" y="216" text-anchor="end" class="small">bert-base-uncased</text>
+<rect x="1145" y="200" width="169.3" height="20" class="bar1"/>
+<text x="1319.3" y="215" class="small">438.68</text>
+<text x="1137" y="274" text-anchor="end" class="small">roberta-base</text>
+<rect x="1145" y="258" width="193.8" height="20" class="bar1"/>
+<text x="1343.8" y="273" class="small">502.18</text>
+<text x="1137" y="332" text-anchor="end" class="small">albert-base-v2</text>
+<rect x="1145" y="316" width="18.9" height="20" class="bar1"/>
+<text x="1168.9" y="331" class="small">49.03</text>
+<text x="1137" y="390" text-anchor="end" class="small">google/electra-small-discriminator</text>
+<rect x="1145" y="374" width="21.2" height="20" class="bar1"/>
+<text x="1171.2" y="389" class="small">54.94</text>
+<text x="1137" y="448" text-anchor="end" class="small">microsoft/deberta-v3-small</text>
+<rect x="1145" y="432" width="220.0" height="20" class="bar1"/>
+<text x="1370.0" y="447" class="small">570.07</text>
+</svg>

@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="510" viewBox="0 0 1080 510">
+<rect width="100%" height="100%" fill="white"/>
+<style>text{font-family:Arial,sans-serif;fill:#202124}.title{font-size:22px;font-weight:bold}.label{font-size:13px}.small{font-size:11px}.grid{stroke:#d8dce2;stroke-width:1}.bar1{fill:#386cb0}.bar2{fill:#ef8a32}</style>
+<text x="540.0" y="32" text-anchor="middle" class="title">Test-set performance comparison</text>
+<line x1="250" y1="455.0" x2="1035" y2="455.0" class="grid"/>
+<text x="238" y="459.0" text-anchor="end" class="small">0.0</text>
+<line x1="250" y1="416.0" x2="1035" y2="416.0" class="grid"/>
+<text x="238" y="420.0" text-anchor="end" class="small">0.1</text>
+<line x1="250" y1="377.0" x2="1035" y2="377.0" class="grid"/>
+<text x="238" y="381.0" text-anchor="end" class="small">0.2</text>
+<line x1="250" y1="338.0" x2="1035" y2="338.0" class="grid"/>
+<text x="238" y="342.0" text-anchor="end" class="small">0.3</text>
+<line x1="250" y1="299.0" x2="1035" y2="299.0" class="grid"/>
+<text x="238" y="303.0" text-anchor="end" class="small">0.4</text>
+<line x1="250" y1="260.0" x2="1035" y2="260.0" class="grid"/>
+<text x="238" y="264.0" text-anchor="end" class="small">0.5</text>
+<line x1="250" y1="221.0" x2="1035" y2="221.0" class="grid"/>
+<text x="238" y="225.0" text-anchor="end" class="small">0.6</text>
+<line x1="250" y1="182.0" x2="1035" y2="182.0" class="grid"/>
+<text x="238" y="186.0" text-anchor="end" class="small">0.7</text>
+<line x1="250" y1="143.0" x2="1035" y2="143.0" class="grid"/>
+<text x="238" y="147.0" text-anchor="end" class="small">0.8</text>
+<line x1="250" y1="104.0" x2="1035" y2="104.0" class="grid"/>
+<text x="238" y="108.0" text-anchor="end" class="small">0.9</text>
+<line x1="250" y1="65.0" x2="1035" y2="65.0" class="grid"/>
+<text x="238" y="69.0" text-anchor="end" class="small">1.0</text>
+<text x="236" y="96.9" text-anchor="end" class="label">TF-IDF + LR</text>
+<rect x="250" y="78.9" width="778.4" height="12" class="bar1"/>
+<text x="1033.4" y="88.9" class="small">0.9916</text>
+<rect x="250" y="94.9" width="777.9" height="12" class="bar2"/>
+<text x="1032.9" y="104.9" class="small">0.9909</text>
+<text x="236" y="152.6" text-anchor="end" class="label">distilbert-base-uncased</text>
+<rect x="250" y="134.6" width="784.5" height="12" class="bar1"/>
+<text x="1039.5" y="144.6" class="small">0.9993</text>
+<rect x="250" y="150.6" width="784.5" height="12" class="bar2"/>
+<text x="1039.5" y="160.6" class="small">0.9993</text>
+<text x="236" y="208.3" text-anchor="end" class="label">bert-base-uncased</text>
+<rect x="250" y="190.3" width="784.5" height="12" class="bar1"/>
+<text x="1039.5" y="200.3" class="small">0.9993</text>
+<rect x="250" y="206.3" width="784.5" height="12" class="bar2"/>
+<text x="1039.5" y="216.3" class="small">0.9993</text>
+<text x="236" y="264.0" text-anchor="end" class="label">roberta-base</text>
+<rect x="250" y="246.0" width="784.8" height="12" class="bar1"/>
+<text x="1039.8" y="256.0" class="small">0.9997</text>
+<rect x="250" y="262.0" width="784.7" height="12" class="bar2"/>
+<text x="1039.7" y="272.0" class="small">0.9996</text>
+<text x="236" y="319.7" text-anchor="end" class="label">albert-base-v2</text>
+<rect x="250" y="301.7" width="784.2" height="12" class="bar1"/>
+<text x="1039.2" y="311.7" class="small">0.9990</text>
+<rect x="250" y="317.7" width="784.1" height="12" class="bar2"/>
+<text x="1039.1" y="327.7" class="small">0.9989</text>
+<text x="236" y="375.4" text-anchor="end" class="label">google/electra-small-discriminator</text>
+<rect x="250" y="357.4" width="784.8" height="12" class="bar1"/>
+<text x="1039.8" y="367.4" class="small">0.9997</text>
+<rect x="250" y="373.4" width="784.7" height="12" class="bar2"/>
+<text x="1039.7" y="383.4" class="small">0.9996</text>
+<text x="236" y="431.1" text-anchor="end" class="label">microsoft/deberta-v3-small</text>
+<rect x="250" y="413.1" width="440.5" height="12" class="bar1"/>
+<text x="695.5" y="423.1" class="small">0.5611</text>
+<rect x="250" y="429.1" width="498.5" height="12" class="bar2"/>
+<text x="753.5" y="439.1" class="small">0.6350</text>
+<text x="642.5" y="494" text-anchor="middle" class="label">Score (0 to 1)</text>
+<rect x="770" y="42" width="13" height="13" class="bar1"/><text x="790" y="53" class="small">Accuracy</text>
+<rect x="870" y="42" width="13" height="13" class="bar2"/><text x="890" y="53" class="small">F1 (FAKE positive)</text>
+</svg>

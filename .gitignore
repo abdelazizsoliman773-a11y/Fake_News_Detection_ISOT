@@ -1,0 +1,9 @@
+data/archive.zip
+data/*.csv
+results/*.joblib
+results/*.pt
+results/model_*/
+__pycache__/
+.ipynb_checkpoints/
+models/*
+!models/README.md

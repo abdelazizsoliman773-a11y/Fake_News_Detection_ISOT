@@ -1,0 +1,23 @@
+{
+  "model_name": "google/electra-small-discriminator",
+  "method": "dynamic_int8_quantization",
+  "device": "cpu",
+  "positive_class": "FAKE (label=0)",
+  "original_fp32": {
+    "accuracy": 0.9997,
+    "precision_fake": 0.9996,
+    "recall_fake": 0.9996,
+    "f1_fake": 0.9996,
+    "cpu_inference_ms_per_example": 12.1969,
+    "state_dict_size_mb": 54.2793
+  },
+  "dynamic_int8": {
+    "accuracy": 0.9998,
+    "precision_fake": 0.9996,
+    "recall_fake": 1.0,
+    "f1_fake": 0.9998,
+    "cpu_inference_ms_per_example": 10.1317,
+    "state_dict_size_mb": 25.7310
+  },
+  "note": "Metrics rounded to four decimal places; sizes are serialized state_dict sizes, not complete standalone model packages."
+}
