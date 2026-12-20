@@ -1,13 +1,13 @@
 # Updating the Colab copies
 
-The repository contains the source notebooks, the recorded comparison, and summaries of the saved checkpoint rechecks. Notebook 00 also retains its Colab outputs. The original training logs for notebooks 01–06 are in the executed Colab copies.
+The repository includes executed Colab notebooks 00–06 with saved outputs. The latest saved DeBERTa run is included as notebook 06. Test metric summaries in notebooks 01–05 use FAKE as the positive class, calculated from the saved confusion matrices.
 
-## Preserve the executed notebooks
+## Preserve future executed notebooks
 
 1. Open each completed notebook in Google Drive and confirm its saved outputs are visible.
 2. Use **File → Download → Download .ipynb** in Colab.
-3. Copy each downloaded file into `notebooks/` using its matching number and name. The six model notebooks are 01 through 06. Keep a backup of the downloaded originals.
-4. Save the updated comparison notebook as `07_final_model_comparison.ipynb` after running its comparison cell. Check that the table contains seven rows and the parameter counts.
+3. Back up the existing file before replacing its matching numbered notebook in `notebooks/`.
+4. Save the updated comparison notebook as `07_final_model_comparison.ipynb` after checking its seven-row table and parameter counts.
 
 ## Rebuild the comparison
 

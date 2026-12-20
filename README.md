@@ -21,7 +21,7 @@ The [Drive update guide](DRIVE_UPDATE_GUIDE.md) describes the earlier training w
 7. Run `notebooks/07_final_model_comparison.ipynb` to rebuild the final comparison CSV and charts from the corrected JSON files.
 8. For the quantization bonus, run `notebooks/09_electra_dynamic_quantization.ipynb`. It compares the saved ELECTRA model with a dynamic INT8 version on the same held-out test split and saves a separate bonus report under `results/`.
 
-Notebook 00 includes saved Colab outputs. Notebook 07 includes a locally generated comparison from the recorded CSV. Notebooks 01–06 include a recorded test recheck summary and confusion matrix calculated from the saved recheck results. Their original Colab training logs are not included. Replace these source copies with the executed Colab notebooks when those logs are available. The additional DeBERTa Kaggle notebook is an alternative source copy.
+Notebook 00 and notebooks 01–06 include saved Colab outputs and training logs. The binary test metrics in notebooks 01–05 have been aligned to FAKE as the positive class using their saved confusion matrices. Notebook 06 uses the latest saved DeBERTa run. Notebook 07 includes a locally generated comparison from the recorded CSV. The additional DeBERTa Kaggle notebook is an alternative source copy.
 
 ## Compared models
 
