@@ -1,34 +1,20 @@
-# Apply the fixes to the Google Drive copies
+# Updating the Colab copies
 
-This source bundle does not contain Colab outputs, fine-tuned model weights, or the raw dataset archive. Keep the already-run Drive notebooks and their outputs. Do not replace them wholesale with these source notebooks.
+The repository contains the source notebooks, the recorded comparison, and summaries of the saved checkpoint rechecks. Notebook 00 also retains its Colab outputs. The original training logs for notebooks 01–06 are in the executed Colab copies.
 
-## First: stabilize and retrain DeBERTa only
+## Preserve the executed notebooks
 
-1. In Drive, open a copy of `06_deberta_v3_small_done.ipynb` and use **File → Save a copy in Drive** as a backup before editing.
-2. In the setup/training cell, keep the tokenizer line as `tokenizer=AutoTokenizer.from_pretrained(MODEL_ID, use_fast=False)`; remove `force_download=True` if present.
-3. In `TrainingArguments`, change `fp16=torch.cuda.is_available()` to `fp16=False`.
-4. If an earlier setup cell contains `shutil.rmtree(...)` deleting the DeBERTa Hugging Face cache, remove that one line. It forces a fresh download every run.
-5. Run the DeBERTa notebook from the top through the final save cell. This retrains DeBERTa only and updates its saved model/metrics. Do not rerun the other five training notebooks.
+1. Open each completed notebook in Google Drive and confirm its saved outputs are visible.
+2. Use **File → Download → Download .ipynb** in Colab.
+3. Copy each downloaded file into `notebooks/` using its matching number and name. The six model notebooks are 01 through 06. Keep a backup of the downloaded originals.
+4. Save the updated comparison notebook as `07_final_model_comparison.ipynb` after running its comparison cell. Check that the table contains seven rows and the parameter counts.
 
-## Correct metrics for all six without retraining
+## Rebuild the comparison
 
-1. Upload `notebooks/08_recheck_test_metrics.ipynb` to the Google Drive `FakeNewsProject/notebooks` folder and open it in Colab.
-2. Confirm Colab is signed into the account whose Drive contains `FakeNewsProject`, and that all six model folders and `splits/test.csv` are present there.
-3. Run the notebook top-to-bottom. It reloads saved models, recomputes test metrics with FAKE (`label=0`) as the positive class, updates each model's metric JSON, and prints up to five false positives and five false negatives per model. It does not train.
-4. Open `07_final_model_comparison.ipynb` and run all its cells. Confirm the new table is correct, then confirm the regenerated CSV and charts appear in `results/`.
+Notebook 07 reads `results/final_model_comparison.csv` locally. When the seven metric JSON files and saved checkpoints are available in `MyDrive/FakeNewsProject`, it rebuilds the CSV from them. The baseline also requires `baseline_tfidf_logreg.joblib` in `results/`. The FAKE class is label 0 for precision, recall and F1.
 
-## Remaining bonus demonstrations
+Notebook 08 rechecks the saved checkpoints without training. Use the saved DeBERTa SentencePiece tokenizer. Review the actual predictions before updating metrics. Notebook 09 measures the separate ELECTRA INT8 experiment.
 
-- Upload and run `notebooks/09_electra_dynamic_quantization.ipynb` for the quantization bonus. It writes a separate INT8 state-dict artifact and metrics JSON; it does not replace the original ELECTRA model.
-- Use `api/app.py` and `api/static/index.html` for the FastAPI and live front-end bonuses. Follow `api/README.md`. The API needs the saved checkpoint folders downloaded from Drive into `models/`; no model weights are included in this source bundle.
+## Publish the update
 
-## Other source corrections included
-
-- All six official model notebook test metric cells explicitly use `pos_label=0`, and confusion matrices use fixed `[0, 1]` class order.
-- Model error-analysis cells show false positives and false negatives separately, up to five examples of each when available. These are interpretation examples, not a requirement to produce exactly five.
-- `00_data_and_baseline.ipynb` no longer contains a duplicate comparison section; final comparison belongs in notebook 07.
-- Notebook 07 includes a written accuracy/size/speed trade-off discussion, and the README links its plots and LIME example.
-
-After completing the Drive steps, save the notebooks so the corrected outputs are visible. The source edits alone do not change files in Google Drive.
-
-Before the GitHub upload, copy the seven `*_metrics.json` files from Drive `results/` into the repository's `results/` folder alongside `final_model_comparison.csv` and the figures. The repository ignores the baseline `.joblib` and optional quantized `.pt` binary, but allows the small metrics JSON files to be committed.
+Review `git status` and the changed files. Commit the notebooks, README and results CSV and figures. Keep raw datasets, checkpoint weights and binary artifacts outside GitHub as described in `.gitignore`.

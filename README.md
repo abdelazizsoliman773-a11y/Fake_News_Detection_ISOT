@@ -6,13 +6,13 @@ This repository contains the core fake-news classification comparison and bonus 
 
 ## Dataset
 
-The dataset was supplied from the [ISOT Fake News Dataset on Kaggle](https://www.kaggle.com/datasets/csmalarkodi/isot-fake-news-dataset); the [ISOT Research Lab page](https://onlineacademiccommunity.uvic.ca/isot/2022/11/27/fake-news-detection-datasets/) also describes the dataset and provides a download. The supplied Kaggle archive is included at `data/archive.zip`. It contains `Fake.csv` (23,481 rows) and `True.csv` (21,417 rows), with `title`, `text`, `subject`, and `date` fields. Both raw files have zero rows with both title and text empty. Do not commit the raw archive or extracted CSVs to GitHub. Upload the included archive to `MyDrive/FakeNewsProject/` in Google Drive before running the shared notebook. The notebook reads the archive, documents class counts and missing values, combines title and text, removes empty and exact duplicate examples, and saves the shared split CSV files to Drive.
+The dataset was supplied from the [ISOT Fake News Dataset on Kaggle](https://www.kaggle.com/datasets/csmalarkodi/isot-fake-news-dataset); the [ISOT Research Lab page](https://onlineacademiccommunity.uvic.ca/isot/2022/11/27/fake-news-detection-datasets/) also describes the dataset and provides a download. Download the Kaggle archive and place it at `data/archive.zip` locally. The archive is excluded from GitHub. It contains `Fake.csv` (23,481 rows) and `True.csv` (21,417 rows), with `title`, `text`, `subject`, and `date` fields. Both raw files have zero rows with both title and text empty. Do not commit the raw archive or extracted CSVs to GitHub. Upload the included archive to `MyDrive/FakeNewsProject/` in Google Drive before running the shared notebook. The notebook reads the archive, documents class counts and missing values, combines title and text, removes empty and exact duplicate examples, and saves the shared split CSV files to Drive.
 
 ## Google Colab run order
 
-For exact, output-preserving instructions to apply these source fixes to the existing Drive notebooks, see [DRIVE_UPDATE_GUIDE.md](DRIVE_UPDATE_GUIDE.md).
+The [Drive update guide](DRIVE_UPDATE_GUIDE.md) describes the earlier training workflow. The saved comparison and current metric files should be checked before rerunning any recheck cells.
 
-1. Extract this project ZIP on your computer. Upload `data/archive.zip` to `MyDrive/FakeNewsProject/` in Google Drive (create the folder if needed).
+1. Download the Kaggle archive as `data/archive.zip` locally. Upload `data/archive.zip` to `MyDrive/FakeNewsProject/` in Google Drive (create the folder if needed).
 2. Open `notebooks/00_data_and_baseline.ipynb` in Google Colab and run all cells. This creates the stratified 70/15/15 split and evaluates the baseline.
 3. Run each of the six model notebooks in `notebooks/`, one at a time, with a Colab GPU enabled when available. They read the same split from Drive and save metrics under `MyDrive/FakeNewsProject/results/` and model checkpoints under `MyDrive/FakeNewsProject/models/`.
 4. Run every cell from top to bottom and save each notebook after execution so outputs are visible. Training each transformer can take substantial time; keep Drive and Colab connected.
@@ -21,25 +21,27 @@ For exact, output-preserving instructions to apply these source fixes to the exi
 7. Run `notebooks/07_final_model_comparison.ipynb` to rebuild the final comparison CSV and charts from the corrected JSON files.
 8. For the quantization bonus, run `notebooks/09_electra_dynamic_quantization.ipynb`. It compares the saved ELECTRA model with a dynamic INT8 version on the same held-out test split and saves a separate bonus report under `results/`.
 
-The source notebooks in this repository are code templates and do not include the user's Colab execution outputs. Keep the already-run Drive notebooks as the output-record copies; make the metric correction in those copies or run notebook 08 from this repository in Colab.
+Notebook 00 includes saved Colab outputs. Notebook 07 includes a locally generated comparison from the recorded CSV. Notebooks 01–06 include a recorded test recheck summary and confusion matrix calculated from the saved recheck results. Their original Colab training logs are not included. Replace these source copies with the executed Colab notebooks when those logs are available. The additional DeBERTa Kaggle notebook is an alternative source copy.
 
 ## Compared models
 
 The shared comparison used the same stratified 70/15/15 train/validation/test split. `FAKE` (`label=0`) is the positive class for precision, recall, and F1. Test metrics and efficiency values below are rounded to four decimal places where appropriate.
 
-| Model | Hugging Face checkpoint | Test accuracy | Precision (FAKE) | Recall (FAKE) | F1 (FAKE) | Best validation F1 | Training time (s) | Inference (ms/example) | Saved size (MB) |
-|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| TF-IDF + Logistic Regression (baseline) | scikit-learn | 0.9916 | 0.9936 | 0.9881 | 0.9909 | — | — | 0.5442 | 4.97 |
-| DistilBERT | `distilbert-base-uncased` | 0.9993 | 0.9985 | 1.0000 | 0.9993 | 0.9993 | 473.0 | 2.14 | 268.55 |
-| BERT base | `bert-base-uncased` | 0.9993 | 0.9985 | 1.0000 | 0.9993 | 0.9994 | 880.1 | 3.76 | 438.68 |
-| RoBERTa base | `roberta-base` | 0.9997 | 0.9993 | 1.0000 | 0.9996 | 1.0000 | 954.0 | 3.94 | 502.18 |
-| ALBERT | `albert-base-v2` | 0.9990 | 0.9978 | 1.0000 | 0.9989 | 0.9996 | 1098.5 | 6.34 | 49.03 |
-| ELECTRA small | `google/electra-small-discriminator` | 0.9997 | 0.9996 | 0.9996 | 0.9996 | 0.9996 | 381.0 | 2.36 | 54.94 |
-| DeBERTa v3 small | `microsoft/deberta-v3-small` | 0.5611 | 0.5128 | 0.8336 | 0.6350 | 0.6480 | 1996.6 | 9.20 | 570.07 |
+| Model | Parameters | Test accuracy | Precision (FAKE) | Recall (FAKE) | F1 (FAKE) | Best validation F1 | Training time (s) | Inference (ms/example) | Saved size (MB) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| TF-IDF + Logistic Regression (baseline) | 200,001 | 0.9916 | 0.9936 | 0.9881 | 0.9909 | 0.9886 | 191.7 | 0.54 | 4.97 |
+| DistilBERT | 66,955,010 | 0.9993 | 0.9985 | 1.0000 | 0.9993 | 0.9993 | 473.0 | 2.14 | 268.55 |
+| BERT base | 109,483,778 | 0.9993 | 0.9985 | 1.0000 | 0.9993 | 0.9994 | 880.1 | 3.76 | 438.68 |
+| RoBERTa base | 124,647,170 | 0.9997 | 0.9993 | 1.0000 | 0.9996 | 1.0000 | 954.0 | 3.94 | 502.18 |
+| ALBERT | 11,685,122 | 0.9990 | 0.9978 | 1.0000 | 0.9989 | 0.9996 | 1098.5 | 6.34 | 49.03 |
+| ELECTRA small | 13,549,314 | 0.9997 | 0.9996 | 0.9996 | 0.9996 | 0.9996 | 381.0 | 2.36 | 54.94 |
+| DeBERTa v3 small | 141,896,450 | 0.5611 | 0.5128 | 0.8336 | 0.6350 | 0.6480 | 1996.6 | 9.20 | 570.07 |
+
+Transformer counts are the elements in the saved weight tensors. The baseline count includes learned IDF weights, logistic regression coefficients and intercept. Its recorded training time includes validation-based C selection and the final train-plus-validation refit.
 
 ### Comparison summary
 
-RoBERTa and ELECTRA achieved the highest test accuracy (0.9997); their FAKE-class F1-scores were 0.9996. ELECTRA had the strongest practical balance among the transformer models in this run: it trained in 381.0 seconds, required 2.36 ms per example for inference, and occupied 54.94 MB. RoBERTa reached the same accuracy but took 954.0 seconds to train and occupied 502.18 MB. ALBERT was the smallest model at 49.03 MB, although it had the slowest transformer inference time (6.34 ms per example) and training time (1098.5 seconds). The TF-IDF baseline was also strong, with 0.9916 accuracy and 0.9909 F1. DeBERTa was a clear underperformer in this experiment (0.5611 accuracy and 0.6350 FAKE-class F1); these measured results are reported without tuning the model after observing the test set.
+RoBERTa and ELECTRA achieved the highest test accuracy (0.9997); their FAKE-class F1-scores were 0.9996. ELECTRA had the strongest practical balance among the transformer models in this run: it trained in 381.0 seconds, required 2.36 ms per example for inference, and occupied 54.94 MB. RoBERTa reached the same accuracy but took 954.0 seconds to train and occupied 502.18 MB. ALBERT was the smallest model at 49.03 MB, with an inference time of 6.34 ms per example and training time of 1098.5 seconds. The TF-IDF baseline was also strong, with 0.9916 accuracy and 0.9909 F1. DeBERTa was a clear underperformer in this experiment (0.5611 accuracy and 0.6350 FAKE-class F1); these measured results are reported without tuning the model after observing the test set.
 
 The collected comparison is retained in `results/final_model_comparison.csv`. The performance and efficiency charts are in `results/figures/`. They can be regenerated with `python docs/generate_comparison_charts.py`.
 
