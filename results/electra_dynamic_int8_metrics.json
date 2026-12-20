@@ -1,23 +1,29 @@
 {
+  "note": "CPU benchmark includes tokenization, batch size 16, median of three passes after warm-up.",
   "model_name": "google/electra-small-discriminator",
   "method": "dynamic_int8_quantization",
   "device": "cpu",
   "positive_class": "FAKE (label=0)",
+  "max_length": 256,
+  "test_examples": 5865,
+  "cpu_benchmark_examples": 512,
+  "cpu_threads": 4,
+  "torch_version": "2.14.0+cpu",
   "original_fp32": {
-    "accuracy": 0.9997,
-    "precision_fake": 0.9996,
-    "recall_fake": 0.9996,
-    "f1_fake": 0.9996,
-    "cpu_inference_ms_per_example": 12.1969,
-    "state_dict_size_mb": 54.2793
+    "accuracy": 0.9996589940323956,
+    "precision_fake": 0.9996276991809382,
+    "recall_fake": 0.9996276991809382,
+    "f1_fake": 0.9996276991809382,
+    "cpu_inference_ms_per_example": 45.0700253906291,
+    "state_dict_size_mb": 54.277865
   },
   "dynamic_int8": {
-    "accuracy": 0.9998,
-    "precision_fake": 0.9996,
+    "accuracy": 0.9998294970161978,
+    "precision_fake": 0.9996278377372534,
     "recall_fake": 1.0,
-    "f1_fake": 0.9998,
-    "cpu_inference_ms_per_example": 10.1317,
-    "state_dict_size_mb": 25.7310
+    "f1_fake": 0.9998138842359948,
+    "cpu_inference_ms_per_example": 28.866510937504586,
+    "state_dict_size_mb": 25.729149
   },
-  "note": "Metrics rounded to four decimal places; sizes are serialized state_dict sizes, not complete standalone model packages."
+  "quantized_state_dict": "electra_dynamic_int8_state_dict.pt"
 }
