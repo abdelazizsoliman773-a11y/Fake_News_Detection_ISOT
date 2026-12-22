@@ -106,12 +106,12 @@ Each member is responsible for explaining one transformer model, its notebook ce
 
 | Team member | Model | Notebook | Additional responsibility |
 |---|---|---|---|
-| عبد العزيز | DistilBERT | `01_distilbert_base_uncased.ipynb` | `00_data_and_baseline.ipynb` — project overview, ISOT data cleaning, splitting, TF-IDF + Logistic Regression; explain DistilBERT and LIME. |
-| عمر أحمد | BERT | `02_bert_base_uncased.ipynb` | `08_recheck_test_metrics.ipynb` — explain metric recalculation, FAKE as the positive class, and evaluation consistency. |
-| عبد الرحمن | RoBERTa | `03_roberta_base.ipynb` | Analyze the model's confusion matrix and misclassified examples; explain differences from BERT. |
+| عبدالعزيز | DistilBERT | `01_distilbert_base_uncased.ipynb` | `00_data_and_baseline.ipynb` — project overview, ISOT data cleaning, splitting, TF-IDF + Logistic Regression; explain DistilBERT and LIME. |
+| عمرو أحمد | BERT | `02_bert_base_uncased.ipynb` | `08_recheck_test_metrics.ipynb` — explain metric recalculation, FAKE as the positive class, and evaluation consistency. |
+| عبدالرحمن | RoBERTa | `03_roberta_base.ipynb` | Analyze the model's confusion matrix and misclassified examples; explain differences from BERT. |
 | عمر | ALBERT | `04_albert_base_v2.ipynb` | `07_final_model_comparison.ipynb` — explain the final comparison table and F1, inference time, and model size charts. |
-| عمر خالد | ELECTRA | `05_electra_small_discriminator.ipynb` | `09_electra_dynamic_quantization.ipynb` — explain FP32 versus INT8 and compare accuracy, speed, and size. |
-| عبد الله | DeBERTa | `06_deberta_v3_small.ipynb` | Analyze DeBERTa's test results and errors, compare its performance with the other models, and review the optional Kaggle notebook. |
+| عمرو خالد | ELECTRA | `05_electra_small_discriminator.ipynb` | `09_electra_dynamic_quantization.ipynb` — explain FP32 versus INT8 and compare accuracy, speed, and size. |
+| عبدالله | DeBERTa | `06_deberta_v3_small.ipynb` | Analyze DeBERTa's test results and errors, compare its performance with the other models, and review the optional Kaggle notebook. |
 
 Notebook names in the table are relative to `notebooks/`. Each member should be able to explain the tokenizer, training settings, key functions, evaluation metrics, confusion matrix, saved outputs, and the limitations of the model. The API and browser interface remain part of the repository and are outside this study allocation.
 
